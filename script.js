@@ -105,8 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return [year, month, day].join("-");
   }
 
-  function displayDate(value, fallback) {
-    if (value === null) return document.createTextNode(fallback);
+  function displayDate(value) {
     const time = element("time", "", dateFormat.format(new Date(value + "T00:00:00Z")));
     time.dateTime = value;
     return time;
@@ -163,18 +162,23 @@ document.addEventListener("DOMContentLoaded", () => {
     if (offer.referralCode) title.append(createReferralCode(offer));
     heading.append(mark, title);
     if (offer.sample) heading.append(element("span", "sample-label", "Sample"));
+    card.append(heading);
 
-    const eligibility = element("p", "eligibility");
-    eligibility.append(element("strong", "", "Eligibility"), " · " + (offer.eligibility ?? "Details pending"));
+    if (offer.eligibility) {
+      const eligibility = element("p", "eligibility");
+      eligibility.append(element("strong", "", "Eligibility"), " · " + offer.eligibility);
+      card.append(eligibility);
+    }
 
     const footer = element("div", "offer-footer");
     const dates = element("dl", "offer-dates");
-    const expires = element("dd");
-    expires.append(displayDate(offer.expiresOn, "No listed date"));
-    const verified = element("dd");
-    verified.append(displayDate(offer.lastVerified, "Pending"));
-    dates.append(element("dt", "", "Expires"), expires, element("dt", "", "Last verified"), verified);
-    footer.append(dates);
+    for (const [label, value] of [["Expires", offer.expiresOn], ["Last verified", offer.lastVerified]]) {
+      if (value === null) continue;
+      const date = element("dd");
+      date.append(displayDate(value));
+      dates.append(element("dt", "", label), date);
+    }
+    if (dates.childElementCount) footer.append(dates);
 
     const actions = element("div", "offer-actions");
     if (offer.referralUrl) actions.append(action("View offer", offer.referralUrl, offer));
@@ -188,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
       actions.append(action("Request by email", mailto, offer));
     }
     if (actions.childElementCount) footer.append(actions);
-    card.append(heading, eligibility, footer);
+    if (footer.childElementCount) card.append(footer);
     return card;
   }
 
