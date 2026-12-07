@@ -9,5 +9,15 @@
     "referralUrl": null,
     "referralEmail": null,
     "referralCode": "2X258NE"
+  },
+  {
+    "name": "OnePay",
+    "category": "Bank Accounts",
+    "bonus": "$50 cash back (earned as points)",
+    "eligibility": "Join using the referral link and add $500 or more in monthly direct deposits within 45 days of joining.",
+    "expiresOn": null,
+    "lastVerified": null,
+    "referralUrl": "https://web.onepay.com/wlink/refer-a-friend?product=one_banking&referral_code=0555DvhOS&referrer_campaign_id=campaign.8e50139f-839f-4274-ba41-dd991a0b0eb6",
+    "referralEmail": null
   }
 ]
