@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Northline Bank",
+    "category": "Bank Accounts",
+    "bonus": "$200 checking bonus",
+    "eligibility": "Open your first checking account and receive $1,000 in qualifying direct deposits within 60 days.",
+    "expiresOn": "2027-12-31",
+    "lastVerified": null,
+    "referralUrl": "https://example.com/northline-bank",
+    "referralEmail": null,
+    "sample": true
+  },
+  {
+    "name": "Harbor Grove Credit Union",
+    "category": "Bank Accounts",
+    "bonus": "$100 new member bonus",
+    "eligibility": "Join as a new member and make 10 qualifying debit card purchases within 45 days.",
+    "expiresOn": "2027-12-31",
+    "lastVerified": null,
+    "referralUrl": null,
+    "referralEmail": "referrals@example.com",
+    "sample": true
+  },
+  {
+    "name": "Alder Cash Card",
+    "category": "Credit Cards",
+    "bonus": "$150 statement credit",
+    "eligibility": "Earn the credit after spending $750 on eligible purchases in the first three months.",
+    "expiresOn": "2027-12-31",
+    "lastVerified": null,
+    "referralUrl": "https://example.com/alder-cash-card",
+    "referralEmail": null,
+    "sample": true
+  },
+  {
+    "name": "Summit Miles Card",
+    "category": "Credit Cards",
+    "bonus": "40,000 welcome miles",
+    "eligibility": "New cardholders earn miles after $3,000 in eligible purchases in the first three months.",
+    "expiresOn": null,
+    "lastVerified": null,
+    "referralUrl": null,
+    "referralEmail": "referrals@example.com",
+    "sample": true
+  },
+  {
+    "name": "Juniper Investing",
+    "category": "Brokerage Accounts",
+    "bonus": "$75 investing bonus",
+    "eligibility": "Open your first brokerage account, fund it with $1,000, and keep it funded for 90 days.",
+    "expiresOn": "2027-12-31",
+    "lastVerified": null,
+    "referralUrl": "https://example.com/juniper-investing",
+    "referralEmail": null,
+    "sample": true
+  },
+  {
+    "name": "Pine Perks",
+    "category": "Other Rewards",
+    "bonus": "$20 shopping credit",
+    "eligibility": "Create a new account and make a qualifying purchase of $30 or more within 30 days.",
+    "expiresOn": null,
+    "lastVerified": null,
+    "referralUrl": "https://example.com/pine-perks",
+    "referralEmail": null,
+    "sample": true
+  }
+]

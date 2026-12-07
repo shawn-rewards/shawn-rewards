@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse bank account, credit card, brokerage, and other referral offers.">
+  <title>Shawn Rewards</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#offers-title">Skip to offers</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        Shawn Rewards
+      </a>
+      <div class="header-actions">
+        <a class="disclosure-link" href="#disclosure">Disclosure</a>
+        <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to light mode" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span id="theme-label">Light mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-grid"></span>
+        <span class="hero-ring hero-ring-outer"></span>
+        <span class="hero-ring hero-ring-inner"></span>
+        <span class="hero-coin">$</span>
+      </div>
+      <div class="hero-copy">
+        <h1 id="page-title">Shawn Rewards</h1>
+        <p>Explore referral bonuses for bank accounts, credit cards, brokerage accounts, and more.</p>
+      </div>
+    </section>
+
+    <section class="directory" aria-labelledby="offers-title">
+      <div class="directory-heading">
+        <h2 id="offers-title" tabindex="-1">Referral offers</h2>
+        <div class="search-field" id="search-field" hidden>
+          <span class="search-icon" aria-hidden="true"></span>
+          <label class="sr-only" for="offer-search">Search offers</label>
+          <input id="offer-search" type="search" placeholder="Search offers" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="Filter by category" hidden></div>
+      <div class="results-summary">
+        <p class="sample-note" id="sample-note" hidden>Sample offers use fictional providers and have inactive referral buttons.</p>
+        <p class="result-count" id="result-count" role="status" aria-atomic="true"></p>
+      </div>
+      <div class="offer-groups" id="offer-groups"></div>
+      <div class="empty-panel" id="empty-panel" hidden>
+        <p id="empty-message"></p>
+        <button class="action" id="reset-filters" type="button" hidden>Clear filters</button>
+        <button class="action" id="retry" type="button" hidden>Try again</button>
+      </div>
+      <noscript>
+        <p class="empty-panel">Enable JavaScript to load and filter referral offers.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer" id="disclosure">
+    <h2>Referral disclosure</h2>
+    <p>I may receive a referral bonus if you qualify through a link or an invitation from this site. Check the provider’s terms before applying.</p>
+  </footer>
+</body>
+</html>
