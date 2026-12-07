@@ -19,5 +19,25 @@
     "lastVerified": null,
     "referralUrl": "https://web.onepay.com/wlink/refer-a-friend?product=one_banking&referral_code=0555DvhOS&referrer_campaign_id=campaign.8e50139f-839f-4274-ba41-dd991a0b0eb6",
     "referralEmail": null
+  },
+  {
+    "name": "Chase Sapphire Reserve® or Sapphire Preferred®",
+    "category": "Credit Cards",
+    "bonus": "100,000 points with Sapphire Reserve® or 75,000 bonus points with Sapphire Preferred®",
+    "eligibility": "Apply through the referral link and be approved for either card. See the linked offer for bonus terms.",
+    "expiresOn": null,
+    "lastVerified": null,
+    "referralUrl": "https://www.referyourchasecard.com/19y/FUKWWWVDJW",
+    "referralEmail": null
+  },
+  {
+    "name": "Chase Freedom Unlimited or Chase Freedom Flex",
+    "category": "Credit Cards",
+    "bonus": "Earn cash back with either card",
+    "eligibility": "Apply through the referral link and be approved for either card. See the linked offer for cash back details.",
+    "expiresOn": null,
+    "lastVerified": null,
+    "referralUrl": "https://www.referyourchasecard.com/18n/VDNGKE1CBX",
+    "referralEmail": null
   }
 ]

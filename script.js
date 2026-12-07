@@ -134,14 +134,27 @@ document.addEventListener("DOMContentLoaded", () => {
     copy.setAttribute("aria-label", "Copy referral code for " + offer.name);
     feedback.setAttribute("role", "status");
 
+    let feedbackTimer;
+    let latestAttempt = 0;
+
     copy.addEventListener("click", async () => {
+      const attempt = ++latestAttempt;
+      clearTimeout(feedbackTimer);
       feedback.textContent = "";
       try {
         await navigator.clipboard.writeText(offer.referralCode);
-        feedback.textContent = "Copied";
       } catch {
-        feedback.textContent = "Couldn’t copy automatically. Select the code to copy it manually.";
+        if (attempt === latestAttempt) {
+          feedback.textContent = "Couldn’t copy automatically. Select the code to copy it manually.";
+        }
+        return;
       }
+
+      if (attempt !== latestAttempt) return;
+      feedback.textContent = "Copied";
+      feedbackTimer = setTimeout(() => {
+        feedback.textContent = "";
+      }, 2000);
     });
 
     controls.append(element("code", "", offer.referralCode), copy);
