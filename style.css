@@ -503,6 +503,7 @@ h1, h2, h3, h4, p, dl, dd { margin: 0; }
   margin-block: 2.75rem 0;
   padding-block: 1.35rem 2.25rem;
   border-top: 1px solid var(--border);
+  text-align: center;
 }
 
 .site-footer h2 {
@@ -515,7 +516,6 @@ h1, h2, h3, h4, p, dl, dd { margin: 0; }
   margin-inline: auto;
   color: var(--muted);
   font-size: .875rem;
-  text-align: center;
 }
 
 @media (max-width: 50rem) {
