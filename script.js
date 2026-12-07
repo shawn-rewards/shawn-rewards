@@ -128,22 +128,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const block = element("div", "bonus");
     const row = element("div", "referral-code");
     const controls = element("span", "referral-code-controls");
-    const copy = element("button", "action", "複製");
+    const copy = element("button", "action", "Copy");
     const feedback = element("span", "copy-feedback");
 
     copy.type = "button";
-    copy.lang = "zh-Hant";
-    copy.setAttribute("aria-label", "複製 " + offer.name + " 的推薦碼");
-    feedback.lang = "zh-Hant";
+    copy.setAttribute("aria-label", "Copy referral code for " + offer.name);
     feedback.setAttribute("role", "status");
 
     copy.addEventListener("click", async () => {
       feedback.textContent = "";
       try {
         await navigator.clipboard.writeText(offer.referralCode);
-        feedback.textContent = "已複製";
+        feedback.textContent = "Copied";
       } catch {
-        feedback.textContent = "無法自動複製，請選取推薦碼後手動複製。";
+        feedback.textContent = "Couldn’t copy automatically. Select the code to copy it manually.";
       }
     });
 
