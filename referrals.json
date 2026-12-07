@@ -21,6 +21,27 @@
     "referralEmail": null
   },
   {
+    "name": "SoFi Checking and Savings",
+    "category": "Bank Accounts",
+    "bonus": "Up to $400 with eligible direct deposit",
+    "eligibility": "Open a SoFi Checking and Savings account using the referral link and meet SoFi’s direct deposit requirements. Terms apply.",
+    "expiresOn": null,
+    "lastVerified": null,
+    "referralUrl": "https://www.sofi.com/invite/money?gcp=545a0640-eb61-425f-852d-b2fd66f120ce&isAliasGcp=false&siid=abafbc4d-8648-4c7b-a429-1d707f6eec35",
+    "referralEmail": null
+  },
+  {
+    "name": "Stanford Federal Credit Union",
+    "category": "Bank Accounts",
+    "bonus": "Up to $625 in new member rewards",
+    "eligibility": "Enter the referral code when you join. Rewards depend on meeting Stanford FCU’s membership and CashBack+ offer requirements.",
+    "expiresOn": null,
+    "lastVerified": "2026-12-07",
+    "referralUrl": "https://www.sfcu.org/new-member/",
+    "referralEmail": null,
+    "referralCode": "F6K1Y3G"
+  },
+  {
     "name": "Chase Sapphire Reserve® or Sapphire Preferred®",
     "category": "Credit Cards",
     "bonus": "100,000 points with Sapphire Reserve® or 75,000 bonus points with Sapphire Preferred®",
