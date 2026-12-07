@@ -6,8 +6,8 @@
   <meta name="description" content="Browse bank account, credit card, brokerage, and other referral offers.">
   <title>Shawn Rewards</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=2">
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script src="./script.js?v=6"></script>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script src="./script.js?v=7"></script>
 </head>
 <body>
   <a class="skip-link" href="#offers-title">Skip to offers</a>
@@ -44,10 +44,22 @@
     <section class="directory" aria-labelledby="offers-title">
       <div class="directory-heading">
         <h2 id="offers-title" tabindex="-1">Referral offers</h2>
-        <div class="search-field" id="search-field" hidden>
-          <span class="search-icon" aria-hidden="true"></span>
-          <label class="sr-only" for="offer-search">Search offers</label>
-          <input id="offer-search" type="search" placeholder="Search offers" autocomplete="off">
+        <div class="directory-controls" id="directory-controls" hidden>
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <label class="sr-only" for="offer-search">Search offers</label>
+            <input id="offer-search" type="search" placeholder="Search offers" autocomplete="off">
+          </div>
+          <div class="sort-field">
+            <label for="offer-sort">Sort by</label>
+            <select id="offer-sort">
+              <option value="">Default</option>
+              <option value="name-asc">Name A–Z</option>
+              <option value="name-desc">Name Z–A</option>
+              <option value="expires">Expiring soon</option>
+              <option value="verified">Recently verified</option>
+            </select>
+          </div>
         </div>
       </div>
 

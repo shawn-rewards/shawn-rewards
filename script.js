@@ -15,11 +15,24 @@ document.addEventListener("DOMContentLoaded", () => {
     dateStyle: "medium",
     timeZone: "UTC",
   });
+  const nameOrder = new Intl.Collator("en", { sensitivity: "base", numeric: true });
+  const offerSorts = {
+    "name-asc": (a, b) => nameOrder.compare(a.name, b.name),
+    "name-desc": (a, b) => nameOrder.compare(b.name, a.name),
+    expires(a, b) {
+      if (a.expiresOn === b.expiresOn) return 0;
+      if (a.expiresOn === null) return 1;
+      if (b.expiresOn === null) return -1;
+      return a.expiresOn.localeCompare(b.expiresOn);
+    },
+    verified: (a, b) => (b.lastVerified ?? "").localeCompare(a.lastVerified ?? ""),
+  };
 
   const themeToggle = document.querySelector("#theme-toggle");
   const themeLabel = document.querySelector("#theme-label");
-  const searchField = document.querySelector("#search-field");
+  const directoryControls = document.querySelector("#directory-controls");
   const search = document.querySelector("#offer-search");
+  const sort = document.querySelector("#offer-sort");
   const filters = document.querySelector("#filters");
   const sampleNote = document.querySelector("#sample-note");
   const resultCount = document.querySelector("#result-count");
@@ -223,10 +236,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return terms.every(term => text.includes(term));
     });
 
+    const compareOffers = offerSorts[sort.value];
     const sections = document.createDocumentFragment();
     for (const category of categories) {
       const matches = visible.filter(offer => offer.category === category);
       if (matches.length === 0) continue;
+      if (compareOffers) matches.sort(compareOffers);
 
       const group = element("section");
       const grid = element("div", "offer-grid");
@@ -297,6 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   search.addEventListener("input", renderOffers);
+  sort.addEventListener("change", renderOffers);
   resetFilters.addEventListener("click", () => {
     search.value = "";
     selectCategory("");
@@ -309,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateThemeToggle();
   themeToggle.hidden = false;
-  searchField.hidden = false;
+  directoryControls.hidden = false;
   filters.hidden = false;
   refreshAtMidnight();
   loadOffers();

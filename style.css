@@ -41,7 +41,7 @@ body {
   line-height: 1.55;
 }
 
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; }
 
@@ -246,9 +246,18 @@ h1, h2, h3, h4, p, dl, dd { margin: 0; }
   letter-spacing: -.032em;
 }
 
+.directory-controls {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .75rem;
+}
+
 .search-field {
   position: relative;
   width: min(100%, 21rem);
+  min-width: 0;
 }
 
 .search-icon {
@@ -274,19 +283,51 @@ h1, h2, h3, h4, p, dl, dd { margin: 0; }
   content: "";
 }
 
-.search-field input {
-  width: 100%;
+.search-field input, .sort-field select {
   min-height: 2.875rem;
-  padding: .5rem .8rem .5rem 2.5rem;
   border: 1px solid var(--border);
   border-radius: .65rem;
   background: var(--surface);
   color: var(--text);
 }
 
+.search-field input {
+  width: 100%;
+  padding: .5rem .8rem .5rem 2.5rem;
+}
+
 .search-field input::placeholder {
   color: var(--muted);
   opacity: 1;
+}
+
+.sort-field {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: .5rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.sort-field select {
+  appearance: none;
+  padding: .5rem 2rem .5rem .8rem;
+  cursor: pointer;
+}
+
+.sort-field::after {
+  position: absolute;
+  top: 50%;
+  right: .85rem;
+  width: .45rem;
+  height: .45rem;
+  transform: translateY(-75%) rotate(45deg);
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  pointer-events: none;
+  content: "";
 }
 
 .filters {
@@ -541,7 +582,14 @@ h1, h2, h3, h4, p, dl, dd { margin: 0; }
     gap: .75rem;
   }
 
+  .directory-controls {
+    align-items: stretch;
+    flex-direction: column;
+    gap: .5rem;
+  }
+
   .search-field { width: 100%; }
+  .sort-field select { flex: 1; }
 }
 
 @media (max-width: 26rem) {
