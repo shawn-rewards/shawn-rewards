@@ -101,15 +101,11 @@ h1, h2, h3, h4, p, dl, dd { margin: 0; }
 }
 
 .brand-mark {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
+  display: block;
+  width: 3rem;
+  height: 3rem;
   flex: none;
-  place-items: center;
-  border-radius: .6rem;
-  background: var(--accent-surface);
-  color: var(--accent);
-  font-weight: 800;
+  border-radius: 50%;
 }
 
 .header-actions { gap: 1.25rem; }
@@ -550,6 +546,7 @@ h1, h2, h3, h4, p, dl, dd { margin: 0; }
 
 @media (max-width: 26rem) {
   .brand { font-size: .875rem; }
+  .brand-mark { width: 2.25rem; height: 2.25rem; }
   .theme-button { padding-inline: .65rem; }
   #theme-label { display: none; }
 }
