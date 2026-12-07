@@ -124,6 +124,35 @@ document.addEventListener("DOMContentLoaded", () => {
     return control;
   }
 
+  function createReferralCode(offer) {
+    const block = element("div", "bonus");
+    const row = element("div", "referral-code");
+    const controls = element("span", "referral-code-controls");
+    const copy = element("button", "action", "複製");
+    const feedback = element("span", "copy-feedback");
+
+    copy.type = "button";
+    copy.lang = "zh-Hant";
+    copy.setAttribute("aria-label", "複製 " + offer.name + " 的推薦碼");
+    feedback.lang = "zh-Hant";
+    feedback.setAttribute("role", "status");
+
+    copy.addEventListener("click", async () => {
+      feedback.textContent = "";
+      try {
+        await navigator.clipboard.writeText(offer.referralCode);
+        feedback.textContent = "已複製";
+      } catch {
+        feedback.textContent = "無法自動複製，請選取推薦碼後手動複製。";
+      }
+    });
+
+    controls.append(element("code", "", offer.referralCode), copy);
+    row.append(element("span", "", "Referral code"), controls);
+    block.append(row, feedback);
+    return block;
+  }
+
   function createOfferCard(offer) {
     const card = element("article", "offer-card");
     const heading = element("div", "card-heading");
@@ -133,11 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const title = element("div");
     title.append(element("h4", "", offer.name));
     if (offer.bonus) title.append(element("p", "bonus", offer.bonus));
-    if (offer.referralCode) {
-      const code = element("p", "bonus");
-      code.append("Referral code · ", element("code", "", offer.referralCode));
-      title.append(code);
-    }
+    if (offer.referralCode) title.append(createReferralCode(offer));
     heading.append(mark, title);
     if (offer.sample) heading.append(element("span", "sample-label", "Sample"));
 
