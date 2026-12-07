@@ -84,16 +84,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!offer || !categories.includes(offer.category)) return null;
 
     const { name, bonus, eligibility, expiresOn, lastVerified, sample } = offer;
-    if (![name, bonus, eligibility].every(value => typeof value === "string" && value.trim())) return null;
+    if (typeof name !== "string" || !name.trim()) return null;
+    if (![bonus, eligibility].every(value => value === null || (typeof value === "string" && value.trim()))) return null;
     if (expiresOn !== null && !isDate(expiresOn)) return null;
     if (lastVerified !== null && !isDate(lastVerified)) return null;
     if (sample !== undefined && typeof sample !== "boolean") return null;
 
     const referralUrl = httpsUrl(offer.referralUrl);
     const referralEmail = emailAddress(offer.referralEmail);
-    if (!referralUrl && !referralEmail) return null;
+    const referralCode = typeof offer.referralCode === "string" ? offer.referralCode.trim() : "";
+    if (!referralUrl && !referralEmail && !referralCode) return null;
 
-    return { name, category: offer.category, bonus, eligibility, expiresOn, lastVerified, sample, referralUrl, referralEmail };
+    return { name, category: offer.category, bonus, eligibility, expiresOn, lastVerified, sample, referralUrl, referralEmail, referralCode };
   }
 
   function localDateKey(date) {
@@ -129,12 +131,18 @@ document.addEventListener("DOMContentLoaded", () => {
     mark.setAttribute("aria-hidden", "true");
 
     const title = element("div");
-    title.append(element("h4", "", offer.name), element("p", "bonus", offer.bonus));
+    title.append(element("h4", "", offer.name));
+    if (offer.bonus) title.append(element("p", "bonus", offer.bonus));
+    if (offer.referralCode) {
+      const code = element("p", "bonus");
+      code.append("Referral code · ", element("code", "", offer.referralCode));
+      title.append(code);
+    }
     heading.append(mark, title);
     if (offer.sample) heading.append(element("span", "sample-label", "Sample"));
 
     const eligibility = element("p", "eligibility");
-    eligibility.append(element("strong", "", "Eligibility"), " · " + offer.eligibility);
+    eligibility.append(element("strong", "", "Eligibility"), " · " + (offer.eligibility ?? "Details pending"));
 
     const footer = element("div", "offer-footer");
     const dates = element("dl", "offer-dates");
@@ -156,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const mailto = "mailto:" + recipient + "?" + message.toString().replaceAll("+", "%20");
       actions.append(action("Request by email", mailto, offer));
     }
-    footer.append(actions);
+    if (actions.childElementCount) footer.append(actions);
     card.append(heading, eligibility, footer);
     return card;
   }
@@ -171,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const terms = query ? query.split(/\s+/) : [];
     const visible = active.filter(offer => {
       if (selectedCategory && selectedCategory !== offer.category) return false;
-      const text = [offer.name, offer.category, offer.bonus, offer.eligibility].join(" ").toLowerCase();
+      const text = [offer.name, offer.category, offer.bonus, offer.eligibility, offer.referralCode].join(" ").toLowerCase();
       return terms.every(term => text.includes(term));
     });
 
