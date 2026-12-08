@@ -80,5 +80,15 @@
     "lastVerified": null,
     "referralUrl": "https://www.referyourchasecard.com/21i/THDSLJ3118",
     "referralEmail": null
+  },
+  {
+    "name": "Chime",
+    "category": "Bank Accounts",
+    "bonus": "$100",
+    "eligibility": "New Chime customers must open a Checking Account using the referral link, receive a single qualifying direct deposit of $200 or more within 45 days of account opening, and activate their physical Chime card within 14 days of receiving the qualifying deposit.",
+    "expiresOn": "2026-12-31",
+    "lastVerified": "2026-12-07",
+    "referralUrl": "https://www.chime.com/r/shawnhsu3/?c=s",
+    "referralEmail": null
   }
 ]
